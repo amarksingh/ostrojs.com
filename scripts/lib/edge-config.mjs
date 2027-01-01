@@ -1,4 +1,4 @@
-// Generates Cloudflare `_redirects` and `_headers` from vercel.json so both hosts share one config.
+// Generates Cloudflare `_redirects` and `_headers` from edge.config.json so both hosts share one config.
 import fs from 'node:fs';
 
 const toSplat = (p) => p.replace(/:path\*/g, '*').replace(/\/\*$/, '/*');
@@ -25,7 +25,7 @@ export function buildHeaders(config) {
 }
 
 export function writeEdgeConfig(outDir = 'dist') {
-    const config = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
+    const config = JSON.parse(fs.readFileSync('edge.config.json', 'utf8'));
     fs.writeFileSync(`${outDir}/_redirects`, buildRedirects(config));
     fs.writeFileSync(`${outDir}/_headers`, buildHeaders(config));
 }
