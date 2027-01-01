@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [dev, master]
+  push:
+    branches: [dev, master]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run build
+      - name: Check generated output
+        run: |
+          test -f dist/index.html
+          test -f dist/docs/2.x/installation/index.html
+          test -f dist/search-index-2.x.json
+          test -f dist/llms.txt
+          test -f dist/site.xml

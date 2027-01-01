@@ -1,0 +1,239 @@
+@import './style.css';
+@import './ubuntu.css';
+pre {
+    background: #fbfbfd;
+    padding: 20px;
+}
+
+figure.table {
+    display: table;
+    position: relative;
+    margin: .9em auto;
+}
+
+figure.table>table {
+    width: 100%;
+}
+
+
+
+
+.form-control:focus {
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    border: 0;
+    border-bottom: 1px solid #dcdcdc;
+    border-radius: 0;
+
+}
+
+.search-higlight {
+    background-color: rgba(255, 255, 32, 0.50) !important;
+    font-style: normal !important;
+}
+/*.section-list-item.section-list-parent a {
+    font-size: 30px;
+}
+*/
+
+.parent-title-top {
+    font-size: 15px;
+    color: #EA6A47 !important;
+    font-weight: 900 !important;
+}
+
+
+/*
+.section-list-child a {
+    font-size: 22px !important;
+}*/
+
+.section-list-subchild a {
+    color: #e53870!important;
+}
+
+.child-title-top {
+    font-size: 13px;
+    font-weight: normal;
+    color: #EA6A47 !important;
+}
+
+
+#section-toc a,
+#section-list a {
+    text-decoration: none;
+    color: #EA6A47;
+}
+.section-list-title:before {
+    content: '#';
+    margin-right: 6px;
+    color: #4e4e4e;
+}
+
+#section-list h3, #section-list h4 {
+    letter-spacing: 0;
+    font-weight: 500;
+}
+#section-list p {
+    font-size: 1rem;
+    line-height: 1.8em;
+}
+#section-list h2 {
+    font-size: 1.75em;
+    font-weight: 400;
+    letter-spacing: -.5px;
+    line-height: 1.125em;
+}
+#section-list h3 {
+    font-size: 1.25em;
+    line-height: 1.25em;
+    letter-spacing: -.33px;
+}
+#section-list h1, #section-list h2, #section-list h3, #section-list h4, #section-list h5, #section-list h6 {
+    font-weight: 500;
+    margin-bottom: 1em;
+}
+#section-list h4 {
+    font-size: 1em;
+}
+
+.section-list-item {
+    margin-top: 30px;
+    margin-bottom: 10px;
+}
+
+.section-list-content {
+    min-height: 10px;
+    width: 100%;
+    overflow-wrap: break-word;
+}
+
+.section-list-title {
+    font-weight: bold;
+    border: none;
+    outline: none;
+    width: 100%;
+}
+
+h1.heading-title {
+    font-weight: bold;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.code-tabs-wrapper {
+    margin: 1rem 0 1.25rem;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #1e1e1e;
+    border: 1px solid #333;
+}
+
+.code-tabs-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px 0;
+    background: #252526;
+    border-bottom: 1px solid #333;
+}
+
+.code-tabs-group {
+    display: flex;
+    gap: 4px;
+}
+
+.code-tab-btn {
+    background: transparent;
+    color: #9cdcfe;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    opacity: 0.72;
+    transition: opacity 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.code-tab-btn:hover {
+    opacity: 1;
+}
+
+.code-tab-btn.active {
+    opacity: 1;
+    color: #ffffff;
+    border-bottom-color: #f4645f;
+}
+
+.code-tabs-wrapper pre {
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+}
+
+.code-block-wrapper {
+    position: relative;
+    margin: 1rem 0 1.25rem;
+}
+
+.code-copy-btn {
+    background: rgba(255, 255, 255, 0.08);
+    color: #d4d4d4;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 5px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.code-tabs-header .code-copy-btn {
+    margin-bottom: 6px;
+}
+
+.code-block-wrapper .code-copy-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+}
+
+.code-copy-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+.code-copy-btn.copied {
+    border-color: #22c55e;
+    color: #86efac;
+}
+.archive-banner {
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    border-radius: 6px;
+    color: #5d4a00;
+    margin: 20px 0 0;
+    padding: 10px 14px;
+}
+
+.edit-page {
+    border-top: 1px solid #ececec;
+    margin-top: 40px;
+    padding-top: 16px;
+}
+
+.edit-page a,
+.page-nav a {
+    color: #ea6a47;
+    text-decoration: none;
+}
+
+.page-nav {
+    display: flex;
+    font-weight: 700;
+    justify-content: space-between;
+    margin: 24px 0 60px;
+}

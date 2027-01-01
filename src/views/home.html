@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>OstroJS - The Full Featured TypeScript &amp; Node.js MVC Framework</title>
+    <link rel="canonical" href="https://ostrojs.com/" />
+    <meta name="robots" content="index, follow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <!-- Primary Meta Tags -->
+    <meta name="title" content="OstroJS - The Full Featured TypeScript &amp; Node.js MVC Framework" />
+    <meta name="description"
+        content="OstroJS is a web application framework with a syntax that is both expressive and beautiful. A web framework gives your application structure and starting point. OstroJS is a full-featured TypeScript &amp; Node.js MVC framework." />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ostrojs.com/" />
+    <meta property="og:title" content="OstroJS - The Full Featured TypeScript &amp; Node.js MVC Framework" />
+    <meta property="og:description"
+        content="OstroJS is a web application framework with a syntax that is both expressive and beautiful. A web framework gives your application structure and starting point. OstroJS is a full-featured TypeScript &amp; Node.js MVC framework." />
+    <meta property="og:image" content="https://ostrojs.com/images/og-image.jpg" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://ostrojs.com/" />
+    <meta property="twitter:title" content="OstroJS - The Full Featured TypeScript &amp; Node.js MVC Framework" />
+    <meta property="twitter:description"
+        content="OstroJS is a web application framework with a syntax that is both expressive and beautiful. A web framework gives your application structure and starting point. OstroJS is a full-featured TypeScript &amp; Node.js MVC framework." />
+    <meta property="twitter:image" content="https://ostrojs.com/images/og-image.jpg" />
+
+    <meta name="author" content="Amar Kumar Singh" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "OstroJS",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Node.js",
+        "url": "https://ostrojs.com/",
+        "description": "OstroJS is a full-featured TypeScript & Node.js MVC framework with expressive syntax, modular @ostro/* packages, Eloquent-style ORM, multi-guard auth, and CLI tooling.",
+        "author": {
+            "@type": "Person",
+            "name": "Amar Kumar Singh"
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+    <%- helpers.vite([
+        'resources/assets/css/bootstrap.css',
+        'resources/assets/css/bootstrap-icons.css',
+        'resources/assets/css/home.css',
+        'resources/assets/css/prism.css'
+    ]) %>
+</head>
+
+<body>
+    <div class="top-header">
+        <div class="container">
+            <div class="">
+                <nav class="pt-2">
+                    <div class="row">
+                        <div class="col-md-4 col-6">
+                            <a class="navbar-brand" href="/" title="OstroJS">
+                                <img src="/images/logo.png" alt="ostrojs" style="margin-top:-13px">
+                                <span>OstroJS</span>
+                            </a>
+                        </div>
+                        <div class="col-md-8 col-6 m-auto float-right">
+                            <!-- <a class="btn btn-link">News</a> -->
+                            <a class="btn btn-link" href="/docs" style="border: 3px solid #fff;margin-top: -7px;"
+                                onmouseover="this.style['border-color']='#99f'"
+                                onmouseout="this.style['border-color']='#fff'"
+                                title="OstroJS Document">Documentation</a>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <div style="background: #f8d775; text-align: center; padding: 10px; font-size: 14px;">
+        <strong>🚀 OstroJS 2.x now supports Serverless deployments!</strong>
+        <a href="/docs/2.x/serverless" style="margin-left: 8px; color: #000; text-decoration: underline;">See how it
+            works »</a>
+        <span style="margin: 0 12px; opacity: 0.4;">|</span>
+        <strong>🤖 AI Assistant Context:</strong>
+        <a href="/llms.txt" style="margin-left: 6px; color: #000; text-decoration: underline;">llms.txt</a>
+        <span style="margin: 0 4px;">&middot;</span>
+        <a href="/api/ai/context?format=json" style="color: #000; text-decoration: underline;">JSON API</a>
+    </div>
+    <div class="container">
+        <div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
+            <h1 class="title">A fully featured web MVC framework for <span>NodeJS</span> </h1>
+            <h3 style="line-height: 1.5" class="lead mt-5 mb-4">OstroJS is a framework that can grow with you, whether
+                you're new to NodeJS or web frameworks or have years of expertise. We'll guide you through your initial
+                steps as a web developer or give you a boost as you advance your skills. We're excited to see what you
+                come up with.</h3>
+            <div class="d-inline-block px-3 py-2 rounded" style="background: #272822; color: #f8f8f2; font-family: monospace; font-size: 14px;">
+                <span style="color: #a6e22e;">$</span> npx @ostro/installer new my-app
+            </div>
+        </div>
+    </div>
+    <div class="container">
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="tabbable-panel">
+                    <div class="tabbable-line">
+                        <ul class="nav nav-tabs ">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="routing-tab" data-bs-toggle="tab"
+                                    data-bs-target="#routing-tab-content" type="button" role="tab"
+                                    aria-controls="routing-tab-content" aria-selected="true">Routing</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="controller-tab" data-bs-toggle="tab"
+                                    data-bs-target="#controller-tab-content" type="button" role="tab"
+                                    aria-controls="controller-tab-content" aria-selected="false">Controller</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="model-tab" data-bs-toggle="tab"
+                                    data-bs-target="#model-tab-content" type="button" role="tab"
+                                    aria-controls="model-tab-content" aria-selected="false">DB/Model</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="validator-tab" data-bs-toggle="tab"
+                                    data-bs-target="#validator-tab-content" type="button" role="tab"
+                                    aria-controls="validator-tab-content" aria-selected="false">Validator</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="auth-tab" data-bs-toggle="tab"
+                                    data-bs-target="#auth-tab-content" type="button" role="tab"
+                                    aria-controls="auth-tab-content" aria-selected="false">Authentication</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="encryption-tab" data-bs-toggle="tab"
+                                    data-bs-target="#encryption-tab-content" type="button" role="tab"
+                                    aria-controls="encryption-tab-content" aria-selected="false">Encryption</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="cache-tab" data-bs-toggle="tab"
+                                    data-bs-target="#cache-tab-content" type="button" role="tab"
+                                    aria-controls="cache-tab-content" aria-selected="false">Caching</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="storage-tab" data-bs-toggle="tab"
+                                    data-bs-target="#storage-tab-content" type="button" role="tab"
+                                    aria-controls="storage-tab-content" aria-selected="false">Storage</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="log-tab" data-bs-toggle="tab"
+                                    data-bs-target="#log-tab-content" type="button" role="tab"
+                                    aria-controls="log-tab-content" aria-selected="false">Loging</button>
+                            </li>
+                        </ul>
+                        <style>
+                            #home-lang-switcher {
+                                display: flex;
+                                justify-content: flex-start;
+                                gap: 2px;
+                                position: relative;
+                                z-index: 2;
+                                margin-top: 14px;
+                                margin-bottom: -1px;
+                                padding: 0;
+                                background: transparent;
+                            }
+                            .home-lang-btn {
+                                background: #d1d5db;
+                                color: #374151;
+                                border: none;
+                                border-radius: 6px 6px 0 0;
+                                padding: 7px 18px;
+                                font-size: 12px;
+                                font-weight: 600;
+                                cursor: pointer;
+                                letter-spacing: 0.04em;
+                                transition: background 0.15s, color 0.15s;
+                            }
+                            .home-lang-btn:hover {
+                                background: #bfc6d0;
+                                color: #111827;
+                            }
+                            .home-lang-btn.active {
+                                background: #272822;
+                                color: #ffffff;
+                                border-top: 2px solid #f4645f;
+                                padding-bottom: 8px;
+                            }
+                            .tab-content {
+                                border-top: none !important;
+                            }
+                            .tab-content,
+                            .tab-content .tab-pane,
+                            .tab-content .code-tab,
+                            .tab-content .code-tab [data-home-lang] {
+                                padding-top: 0 !important;
+                                margin-top: 0 !important;
+                            }
+                            .tab-content .code-tab [data-home-lang] pre:first-child {
+                                margin-top: 0 !important;
+                                border-top-left-radius: 0 !important;
+                            }
+                        </style>
+                        <div id="home-lang-switcher">
+                            <button type="button" class="home-lang-btn active" data-lang="ts">TS</button>
+                            <button type="button" class="home-lang-btn" data-lang="js">JS</button>
+                        </div>
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active code-tab" id="routing-tab-content" role="tabpanel"
+                                aria-labelledby="routing-tab">
+                                <div data-home-lang="ts">
+                                    <pre class=" language-typescript" tabindex="0"><code class=" language-typescript"><span class="token keyword keyword-import">import</span> route <span class="token keyword keyword-from">from</span> <span class="token string">'@ostro/support/facades/route'</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-import">import</span> <span class="token keyword keyword-type">type</span> <span class="token punctuation">{</span> <span class="token class-name">HttpContext</span> <span class="token punctuation">}</span> <span class="token keyword keyword-from">from</span> <span class="token string">'@ostro/contracts/router'</span><span class="token punctuation">;</span>
+
+route<span class="token punctuation">.</span><span class="token function">get</span><span class="token punctuation">(</span><span class="token string">'/greeting'</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">{</span> response <span class="token punctuation">}</span><span class="token operator">:</span> <span class="token class-name">HttpContext</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
+    response<span class="token punctuation">.</span><span class="token function">send</span><span class="token punctuation">(</span><span class="token string">'Hello World'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+                                    <pre class=" language-typescript" tabindex="0"><code class=" language-typescript"><span class="token keyword keyword-import">import</span> <span class="token keyword keyword-type">type</span> <span class="token punctuation">{</span> <span class="token class-name">RouteRegistrar</span> <span class="token punctuation">}</span> <span class="token keyword keyword-from">from</span> <span class="token string">'@ostro/contracts/router'</span><span class="token punctuation">;</span>
+
+route<span class="token punctuation">.</span><span class="token function">domain</span><span class="token punctuation">(</span><span class="token string">'admin.domain.com'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">group</span><span class="token punctuation">(</span><span class="token punctuation">(</span>route<span class="token operator">:</span> <span class="token class-name">RouteRegistrar</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
+    route<span class="token punctuation">.</span><span class="token function">prefix</span><span class="token punctuation">(</span><span class="token string">'users'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">middleware</span><span class="token punctuation">(</span><span class="token string">'admin'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">name</span><span class="token punctuation">(</span><span class="token string">'admin.users.'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">group</span><span class="token punctuation">(</span><span class="token punctuation">(</span>route<span class="token operator">:</span> <span class="token class-name">RouteRegistrar</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
+        route<span class="token punctuation">.</span><span class="token function">put</span><span class="token punctuation">(</span><span class="token string">'profile'</span><span class="token punctuation">,</span> <span class="token string">'adminController::updateProfile'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">name</span><span class="token punctuation">(</span><span class="token string">'profile.update'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+                                    <pre class=" language-typescript" tabindex="0"><code class=" language-typescript">route<span class="token punctuation">.</span><span class="token function">view</span><span class="token punctuation">(</span><span class="token string">'/welcome'</span><span class="token punctuation">,</span> <span class="token string">'welcome'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> name<span class="token operator">:</span> <span class="token string">'Amar'</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+                                </div>
+                                <div data-home-lang="js" style="display:none">
+                                    <pre class=" language-javascript" tabindex="0"><code class=" language-javascript"><span class="token keyword keyword-const">const</span> route <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">'@ostro/support/facades/route'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+route<span class="token punctuation">.</span><span class="token method function property-access">get</span><span class="token punctuation">(</span><span class="token string">'/greeting'</span><span class="token punctuation">,</span> <span class="token keyword keyword-function">function</span> <span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> response <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    response<span class="token punctuation">.</span><span class="token method function property-access">send</span><span class="token punctuation">(</span><span class="token string">'Hello World'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+                                    <pre class=" language-javascript" tabindex="0"><code class=" language-javascript">route<span class="token punctuation">.</span><span class="token method function property-access">domain</span><span class="token punctuation">(</span><span class="token string">'admin.domain.com'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">group</span><span class="token punctuation">(</span><span class="token keyword keyword-function">function</span> <span class="token punctuation">(</span><span class="token parameter">route</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    route<span class="token punctuation">.</span><span class="token method function property-access">prefix</span><span class="token punctuation">(</span><span class="token string">'users'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">middleware</span><span class="token punctuation">(</span><span class="token string">'admin'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">name</span><span class="token punctuation">(</span><span class="token string">'admin.users.'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">group</span><span class="token punctuation">(</span><span class="token keyword keyword-function">function</span> <span class="token punctuation">(</span><span class="token parameter">route</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        route<span class="token punctuation">.</span><span class="token method function property-access">put</span><span class="token punctuation">(</span><span class="token string">'profile'</span><span class="token punctuation">,</span> <span class="token string">'adminController::updateProfile'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">name</span><span class="token punctuation">(</span><span class="token string">'profile.update'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+                                    <pre class=" language-javascript" tabindex="0"><code class=" language-javascript">route<span class="token punctuation">.</span><span class="token method function property-access">view</span><span class="token punctuation">(</span><span class="token string">'/welcome'</span><span class="token punctuation">,</span> <span class="token string">'welcome'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> name<span class="token operator">:</span> <span class="token string">'Amar'</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade code-tab" id="controller-tab-content" role="tabpanel"
+                                aria-labelledby="controller-tab">
+                                <div data-home-lang="ts">
+                                    <pre class=" language-typescript" tabindex="0"><code class=" language-typescript"><span class="token keyword keyword-import">import</span> Controller <span class="token keyword keyword-from">from</span> <span class="token string">'~/app/http/controllers/controller'</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-import">import</span> User <span class="token keyword keyword-from">from</span> <span class="token string">'~/app/models/user'</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-import">import</span> <span class="token keyword keyword-type">type</span> <span class="token punctuation">{</span> <span class="token class-name">HttpContext</span> <span class="token punctuation">}</span> <span class="token keyword keyword-from">from</span> <span class="token string">'@ostro/contracts/router'</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-export">export</span> <span class="token keyword keyword-default">default</span> <span class="token keyword keyword-class">class</span> <span class="token class-name">UserController</span> <span class="token keyword keyword-extends">extends</span> <span class="token class-name">Controller</span> <span class="token punctuation">{</span>
+
+    <span class="token keyword keyword-public">public</span> <span class="token keyword keyword-async">async</span> <span class="token function">show</span><span class="token punctuation">(</span><span class="token punctuation">{</span> view<span class="token punctuation">,</span> params <span class="token punctuation">}</span><span class="token operator">:</span> <span class="token class-name">HttpContext</span><span class="token punctuation">)</span><span class="token operator">:</span> <span class="token builtin">Promise</span><span class="token operator">&lt;</span><span class="token keyword keyword-void">void</span><span class="token operator">></span> <span class="token punctuation">{</span>
+        <span class="token function">view</span><span class="token punctuation">(</span><span class="token string">'user.profile'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+            user<span class="token operator">:</span> <span class="token keyword keyword-await">await</span> User<span class="token punctuation">.</span><span class="token function">findOrFail</span><span class="token punctuation">(</span>params<span class="token punctuation">.</span>id<span class="token punctuation">)</span>
+        <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+                                    <pre class=" language-typescript" tabindex="0"><code class=" language-typescript">route<span class="token punctuation">.</span><span class="token function">get</span><span class="token punctuation">(</span><span class="token string">'/user/:id'</span><span class="token punctuation">,</span> <span class="token string">'userController::show'</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+                                </div>
+                                <div data-home-lang="js" style="display:none">
+                                    <pre class=" language-javascript" tabindex="0"><code class=" language-javascript"><span class="token keyword keyword-const">const</span> <span class="token maybe-class-name">Controller</span> <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">'~/app/http/controllers/controller'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-const">const</span> <span class="token maybe-class-name">User</span> <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">'~/app/models/user'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-class">class</span> <span class="token class-name">UserController</span> <span class="token keyword keyword-extends">extends</span> <span class="token class-name">Controller</span> <span class="token punctuation">{</span>
+
+    <span class="token keyword keyword-async">async</span> <span class="token function">show</span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> view<span class="token punctuation">,</span> params <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">view</span><span class="token punctuation">(</span><span class="token string">'user.profile'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+            user<span class="token operator">:</span> <span class="token keyword control-flow keyword-await">await</span> <span class="token maybe-class-name">User</span><span class="token punctuation">.</span><span class="token method function property-access">findOrFail</span><span class="token punctuation">(</span>params<span class="token punctuation">.</span><span class="token property-access">id</span><span class="token punctuation">)</span>
+        <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-module">module</span><span class="token punctuation">.</span><span class="token property-access">exports</span> <span class="token operator">=</span> <span class="token maybe-class-name">UserController</span><span class="token punctuation">;</span></code></pre>
+                                    <pre class=" language-javascript" tabindex="0"><code class=" language-javascript">route<span class="token punctuation">.</span><span class="token method function property-access">get</span><span class="token punctuation">(</span><span class="token string">'/user/:id'</span><span class="token punctuation">,</span> <span class="token string">'userController::show'</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade code-tab" id="model-tab-content" role="tabpanel"
+                                aria-labelledby="model-tab">
+                                <div data-home-lang="ts">
+                                    <pre class=" language-typescript" tabindex="0"><code class=" language-typescript"><span class="token keyword keyword-import">import</span> Flight <span class="token keyword keyword-from">from</span> <span class="token string">'~/app/models/flight'</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-import">import</span> <span class="token constant">DB</span> <span class="token keyword keyword-from">from</span> <span class="token string">'@ostro/support/facades/db'</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-const">const</span> flights <span class="token operator">=</span> <span class="token keyword keyword-await">await</span> Flight<span class="token punctuation">.</span><span class="token function">where</span><span class="token punctuation">(</span><span class="token string">'active'</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span>
+    <span class="token punctuation">.</span><span class="token function">orderBy</span><span class="token punctuation">(</span><span class="token string">'name'</span><span class="token punctuation">)</span>
+    <span class="token punctuation">.</span><span class="token function">take</span><span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">)</span>
+    <span class="token punctuation">.</span><span class="token function">get</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-const">const</span> flight <span class="token operator">=</span> <span class="token keyword keyword-await">await</span> Flight<span class="token punctuation">.</span><span class="token function">create</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    name<span class="token operator">:</span> <span class="token string">'London to Paris'</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-const">const</span> user <span class="token operator">=</span> <span class="token keyword keyword-await">await</span> <span class="token constant">DB</span><span class="token punctuation">.</span><span class="token function">table</span><span class="token punctuation">(</span><span class="token string">'users'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">where</span><span class="token punctuation">(</span><span class="token string">'name'</span><span class="token punctuation">,</span> <span class="token string">'John'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">first</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token builtin">console</span><span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>user<span class="token operator">?.</span>email<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+                                </div>
+                                <div data-home-lang="js" style="display:none">
+                                    <pre class=" language-javascript" tabindex="0"><code class=" language-javascript"><span class="token keyword keyword-let">let</span> <span class="token maybe-class-name">Flight</span> <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">'~/app/models/flight'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-let">let</span> flights <span class="token operator">=</span> <span class="token keyword control-flow keyword-await">await</span> <span class="token maybe-class-name">Flight</span><span class="token punctuation">.</span><span class="token method function property-access">where</span><span class="token punctuation">(</span><span class="token string">'active'</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span>
+    <span class="token punctuation">.</span><span class="token method function property-access">orderBy</span><span class="token punctuation">(</span><span class="token string">'name'</span><span class="token punctuation">)</span>
+    <span class="token punctuation">.</span><span class="token method function property-access">take</span><span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">)</span>
+    <span class="token punctuation">.</span><span class="token method function property-access">get</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-let">let</span> flight <span class="token operator">=</span> <span class="token keyword control-flow keyword-await">await</span> <span class="token maybe-class-name">Flight</span><span class="token punctuation">.</span><span class="token method function property-access">create</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+    name<span class="token operator">:</span> <span class="token string">'London to Paris'</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-let">let</span> user <span class="token operator">=</span> <span class="token keyword control-flow keyword-await">await</span> <span class="token constant">DB</span><span class="token punctuation">.</span><span class="token method function property-access">table</span><span class="token punctuation">(</span><span class="token string">'users'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">where</span><span class="token punctuation">(</span><span class="token string">'name'</span><span class="token punctuation">,</span> <span class="token string">'John'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">first</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span>user<span class="token punctuation">.</span><span class="token property-access">email</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade code-tab" id="validator-tab-content" role="tabpanel"
+                                aria-labelledby="validator-tab">
+                                <div data-home-lang="ts">
+                                    <pre class=" language-typescript" tabindex="0"><code class=" language-typescript"><span class="token keyword keyword-import">import</span> <span class="token keyword keyword-type">type</span> <span class="token punctuation">{</span> <span class="token class-name">HttpContext</span> <span class="token punctuation">}</span> <span class="token keyword keyword-from">from</span> <span class="token string">'@ostro/contracts/router'</span><span class="token punctuation">;</span>
+
+<span class="token doc-comment comment">/**
+ * Store a new blog post.
+ */</span>
+<span class="token keyword keyword-public">public</span> <span class="token keyword keyword-async">async</span> <span class="token function">store</span><span class="token punctuation">(</span><span class="token punctuation">{</span> request <span class="token punctuation">}</span><span class="token operator">:</span> <span class="token class-name">HttpContext</span><span class="token punctuation">)</span><span class="token operator">:</span> <span class="token builtin">Promise</span><span class="token operator">&lt;</span><span class="token keyword keyword-void">void</span><span class="token operator">></span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-await">await</span> request<span class="token punctuation">.</span><span class="token function">validate</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+        title<span class="token operator">:</span> <span class="token string">'required|unique:posts|max:255'</span><span class="token punctuation">,</span>
+        body<span class="token operator">:</span> <span class="token string">'required'</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// The blog post is valid...</span>
+<span class="token punctuation">}</span></code></pre>
+                                </div>
+                                <div data-home-lang="js" style="display:none">
+                                    <pre class=" language-javascript" tabindex="0"><code class=" language-javascript"><span class="token doc-comment comment">/**
+ * Store a new blog post.
+ */</span>
+<span class="token keyword keyword-async">async</span> <span class="token function">store</span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> request <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword control-flow keyword-await">await</span> request<span class="token punctuation">.</span><span class="token method function property-access">validate</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
+        title<span class="token operator">:</span> <span class="token string">'required|unique:posts|max:255'</span><span class="token punctuation">,</span>
+        body<span class="token operator">:</span> <span class="token string">'required'</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// The blog post is valid...</span>
+<span class="token punctuation">}</span></code></pre>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade code-tab" id="auth-tab-content" role="tabpanel"
+                                aria-labelledby="auth-tab">
+                                <div data-home-lang="ts">
+                                    <pre class=" language-typescript" tabindex="0"><code class=" language-typescript"><span class="token keyword keyword-import">import</span> Controller <span class="token keyword keyword-from">from</span> <span class="token string">'~/app/http/controllers/controller'</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-import">import</span> <span class="token keyword keyword-type">type</span> <span class="token punctuation">{</span> <span class="token class-name">HttpContext</span> <span class="token punctuation">}</span> <span class="token keyword keyword-from">from</span> <span class="token string">'@ostro/contracts/router'</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-export">export</span> <span class="token keyword keyword-default">default</span> <span class="token keyword keyword-class">class</span> <span class="token class-name">LoginController</span> <span class="token keyword keyword-extends">extends</span> <span class="token class-name">Controller</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-public">public</span> <span class="token keyword keyword-async">async</span> <span class="token function">login</span><span class="token punctuation">(</span><span class="token punctuation">{</span> request<span class="token punctuation">,</span> auth<span class="token punctuation">,</span> redirect <span class="token punctuation">}</span><span class="token operator">:</span> <span class="token class-name">HttpContext</span><span class="token punctuation">)</span><span class="token operator">:</span> <span class="token builtin">Promise</span><span class="token operator">&lt;</span><span class="token builtin">unknown</span><span class="token operator">></span> <span class="token punctuation">{</span>
+        <span class="token keyword keyword-await">await</span> <span class="token keyword keyword-this">this</span><span class="token punctuation">.</span><span class="token function">validate</span><span class="token punctuation">(</span>request<span class="token punctuation">,</span> <span class="token punctuation">{</span>
+            email<span class="token operator">:</span> <span class="token string">'required|email'</span><span class="token punctuation">,</span>
+            password<span class="token operator">:</span> <span class="token string">'required'</span>
+        <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-const">const</span> credentials <span class="token operator">=</span> request<span class="token punctuation">.</span><span class="token function">only</span><span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token string">'email'</span><span class="token punctuation">,</span> <span class="token string">'password'</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token keyword keyword-await">await</span> auth<span class="token operator">?.</span><span class="token function">attempt</span><span class="token punctuation">(</span>credentials<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword keyword-return">return</span> redirect<span class="token punctuation">.</span><span class="token function">route</span><span class="token punctuation">(</span><span class="token string">'admin.dashboard.index'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword keyword-return">return</span> redirect<span class="token punctuation">.</span><span class="token function">withInput</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">withErrors</span><span class="token punctuation">(</span><span class="token punctuation">{</span> email<span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">'Invalid email password'</span><span class="token punctuation">]</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">back</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+                                </div>
+                                <div data-home-lang="js" style="display:none">
+                                    <pre class=" language-javascript" tabindex="0"><code class=" language-javascript"><span class="token keyword keyword-const">const</span> <span class="token maybe-class-name">Controller</span> <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">'~/app/http/controllers/controller'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-class">class</span> <span class="token class-name">LoginController</span> <span class="token keyword keyword-extends">extends</span> <span class="token class-name">Controller</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-async">async</span> <span class="token function">login</span><span class="token punctuation">(</span><span class="token parameter"><span class="token punctuation">{</span> request<span class="token punctuation">,</span> auth<span class="token punctuation">,</span> redirect <span class="token punctuation">}</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword control-flow keyword-await">await</span> <span class="token keyword keyword-this">this</span><span class="token punctuation">.</span><span class="token method function property-access">validate</span><span class="token punctuation">(</span>request<span class="token punctuation">,</span> <span class="token punctuation">{</span>
+            email<span class="token operator">:</span> <span class="token string">'required|email'</span><span class="token punctuation">,</span>
+            password<span class="token operator">:</span> <span class="token string">'required'</span>
+        <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-const">const</span> credentials <span class="token operator">=</span> request<span class="token punctuation">.</span><span class="token method function property-access">only</span><span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token string">'email'</span><span class="token punctuation">,</span> <span class="token string">'password'</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword control-flow keyword-if">if</span> <span class="token punctuation">(</span><span class="token keyword control-flow keyword-await">await</span> auth<span class="token punctuation">.</span><span class="token method function property-access">attempt</span><span class="token punctuation">(</span>credentials<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword control-flow keyword-return">return</span> redirect<span class="token punctuation">.</span><span class="token method function property-access">route</span><span class="token punctuation">(</span><span class="token string">'admin.dashboard.index'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword control-flow keyword-return">return</span> redirect<span class="token punctuation">.</span><span class="token method function property-access">withInput</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">withErrors</span><span class="token punctuation">(</span><span class="token punctuation">{</span> email<span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">'Invalid email password'</span><span class="token punctuation">]</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">back</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-module">module</span><span class="token punctuation">.</span><span class="token property-access">exports</span> <span class="token operator">=</span> <span class="token maybe-class-name">LoginController</span><span class="token punctuation">;</span></code></pre>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade code-tab" id="encryption-tab-content" role="tabpanel"
+                                aria-labelledby="encryption-tab">
+                                <div data-home-lang="ts">
+                                    <pre class=" language-typescript" tabindex="0"><code class=" language-typescript"><span class="token keyword keyword-import">import</span> Crypt <span class="token keyword keyword-from">from</span> <span class="token string">'@ostro/support/facades/crypt'</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-import">import</span> Hash <span class="token keyword keyword-from">from</span> <span class="token string">'@ostro/support/facades/hash'</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-const">const</span> decrypted<span class="token operator">:</span> <span class="token builtin">string</span> <span class="token operator">=</span> Crypt<span class="token punctuation">.</span><span class="token function">decryptString</span><span class="token punctuation">(</span>encryptedValue<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-const">const</span> hashed<span class="token operator">:</span> <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token keyword keyword-await">await</span> Hash<span class="token punctuation">.</span><span class="token function">make</span><span class="token punctuation">(</span><span class="token string">'password'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+    rounds<span class="token operator">:</span> <span class="token number">12</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+                                </div>
+                                <div data-home-lang="js" style="display:none">
+                                    <pre class=" language-javascript" tabindex="0"><code class=" language-javascript"><span class="token keyword keyword-const">const</span> <span class="token maybe-class-name">Crypt</span> <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">'@ostro/support/facades/crypt'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-let">let</span> decrypted <span class="token operator">=</span> <span class="token maybe-class-name">Crypt</span><span class="token punctuation">.</span><span class="token method function property-access">decryptString</span><span class="token punctuation">(</span>encryptedValue<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-const">const</span> <span class="token maybe-class-name">Hash</span> <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">'@ostro/support/facades/hash'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-let">let</span> hashed <span class="token operator">=</span> <span class="token keyword control-flow keyword-await">await</span> <span class="token maybe-class-name">Hash</span><span class="token punctuation">.</span><span class="token method function property-access">make</span><span class="token punctuation">(</span><span class="token string">'password'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span>
+    rounds<span class="token operator">:</span> <span class="token number">12</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade code-tab" id="cache-tab-content" role="tabpanel"
+                                aria-labelledby="cache-tab">
+                                <div data-home-lang="ts">
+                                    <pre class=" language-typescript" tabindex="0"><code class=" language-typescript"><span class="token keyword keyword-import">import</span> Cache <span class="token keyword keyword-from">from</span> <span class="token string">'@ostro/support/facades/cache'</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-const">const</span> value <span class="token operator">=</span> <span class="token keyword keyword-await">await</span> Cache<span class="token punctuation">.</span><span class="token generic-function"><span class="token function">get</span><span class="token generic class-name"><span class="token operator">&lt;</span><span class="token builtin">string</span><span class="token operator">></span></span></span><span class="token punctuation">(</span><span class="token string">'key'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-const">const</span> withDefault <span class="token operator">=</span> <span class="token keyword keyword-await">await</span> Cache<span class="token punctuation">.</span><span class="token generic-function"><span class="token function">get</span><span class="token generic class-name"><span class="token operator">&lt;</span><span class="token builtin">string</span><span class="token operator">></span></span></span><span class="token punctuation">(</span><span class="token string">'key'</span><span class="token punctuation">,</span> <span class="token string">'default'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-await">await</span> Cache<span class="token punctuation">.</span><span class="token function">put</span><span class="token punctuation">(</span><span class="token string">'key'</span><span class="token punctuation">,</span> <span class="token string">'value'</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+                                </div>
+                                <div data-home-lang="js" style="display:none">
+                                    <pre class=" language-javascript" tabindex="0"><code class=" language-javascript"><span class="token keyword keyword-let">let</span> value <span class="token operator">=</span> <span class="token keyword control-flow keyword-await">await</span> <span class="token maybe-class-name">Cache</span><span class="token punctuation">.</span><span class="token method function property-access">get</span><span class="token punctuation">(</span><span class="token string">'key'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-let">let</span> withDefault <span class="token operator">=</span> <span class="token keyword control-flow keyword-await">await</span> <span class="token maybe-class-name">Cache</span><span class="token punctuation">.</span><span class="token method function property-access">get</span><span class="token punctuation">(</span><span class="token string">'key'</span><span class="token punctuation">,</span> <span class="token string">'default'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword control-flow keyword-await">await</span> <span class="token maybe-class-name">Cache</span><span class="token punctuation">.</span><span class="token method function property-access">put</span><span class="token punctuation">(</span><span class="token string">'key'</span><span class="token punctuation">,</span> <span class="token string">'value'</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade code-tab" id="storage-tab-content" role="tabpanel"
+                                aria-labelledby="storage-tab">
+                                <div data-home-lang="ts">
+                                    <pre class=" language-typescript" tabindex="0"><code class=" language-typescript"><span class="token keyword keyword-import">import</span> Storage <span class="token keyword keyword-from">from</span> <span class="token string">'@ostro/support/facades/storage'</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-await">await</span> Storage<span class="token punctuation">.</span><span class="token function">disk</span><span class="token punctuation">(</span><span class="token string">'s3'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">put</span><span class="token punctuation">(</span><span class="token string">'avatars/1'</span><span class="token punctuation">,</span> content<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-const">const</span> path<span class="token operator">:</span> <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token keyword keyword-await">await</span> request<span class="token punctuation">.</span><span class="token function">file</span><span class="token punctuation">(</span><span class="token string">'avatar'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">storeAs</span><span class="token punctuation">(</span>
+    <span class="token string">'avatars'</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token keyword keyword-await">await</span> request<span class="token punctuation">.</span><span class="token function">user</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span>id
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-await">await</span> Storage<span class="token punctuation">.</span><span class="token function">put</span><span class="token punctuation">(</span><span class="token string">'avatars/1'</span><span class="token punctuation">,</span> content<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-await">await</span> Storage<span class="token punctuation">.</span><span class="token function">disk</span><span class="token punctuation">(</span><span class="token string">'s3'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">delete</span><span class="token punctuation">(</span><span class="token string">'path/file.jpg'</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+                                </div>
+                                <div data-home-lang="js" style="display:none">
+                                    <pre class=" language-javascript" tabindex="0"><code class=" language-javascript"><span class="token keyword control-flow keyword-await">await</span> <span class="token maybe-class-name">Storage</span><span class="token punctuation">.</span><span class="token method function property-access">disk</span><span class="token punctuation">(</span><span class="token string">'s3'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">put</span><span class="token punctuation">(</span><span class="token string">'avatars/1'</span><span class="token punctuation">,</span> content<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-let">let</span> path <span class="token operator">=</span> <span class="token keyword control-flow keyword-await">await</span> request<span class="token punctuation">.</span><span class="token method function property-access">file</span><span class="token punctuation">(</span><span class="token string">'avatar'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">storeAs</span><span class="token punctuation">(</span>
+    <span class="token string">'avatars'</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token keyword control-flow keyword-await">await</span> request<span class="token punctuation">.</span><span class="token method function property-access">user</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token property-access">id</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword control-flow keyword-await">await</span> <span class="token maybe-class-name">Storage</span><span class="token punctuation">.</span><span class="token method function property-access">put</span><span class="token punctuation">(</span><span class="token string">'avatars/1'</span><span class="token punctuation">,</span> content<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword control-flow keyword-await">await</span> <span class="token maybe-class-name">Storage</span><span class="token punctuation">.</span><span class="token method function property-access">disk</span><span class="token punctuation">(</span><span class="token string">'s3'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">delete</span><span class="token punctuation">(</span><span class="token string">'path/file.jpg'</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade code-tab" id="log-tab-content" role="tabpanel"
+                                aria-labelledby="log-tab">
+                                <div data-home-lang="ts">
+                                    <pre class=" language-typescript" tabindex="0"><code class=" language-typescript"><span class="token keyword keyword-import">import</span> Log <span class="token keyword keyword-from">from</span> <span class="token string">'@ostro/support/facades/log'</span><span class="token punctuation">;</span>
+
+Log<span class="token punctuation">.</span><span class="token function">info</span><span class="token punctuation">(</span><span class="token string">'User failed to login.'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> id<span class="token operator">:</span> user<span class="token punctuation">.</span>id <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+Log<span class="token punctuation">.</span><span class="token function">channel</span><span class="token punctuation">(</span><span class="token string">'slack'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">info</span><span class="token punctuation">(</span><span class="token string">'Something happened!'</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+                                </div>
+                                <div data-home-lang="js" style="display:none">
+                                    <pre class=" language-javascript" tabindex="0"><code class=" language-javascript"><span class="token maybe-class-name">Log</span><span class="token punctuation">.</span><span class="token method function property-access">info</span><span class="token punctuation">(</span><span class="token string">'User failed to login.'</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> id<span class="token operator">:</span> user<span class="token punctuation">.</span><span class="token property-access">id</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token maybe-class-name">Log</span><span class="token punctuation">.</span><span class="token method function property-access">channel</span><span class="token punctuation">(</span><span class="token string">'slack'</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">info</span><span class="token punctuation">(</span><span class="token string">'Something happened!'</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        <br />
+
+
+    </div>
+    <div class="container">
+
+        <section id="services" class="bg-light pt-100 pb-70">
+            <div class="container">
+
+
+                <div class="row align-items-center">
+                    <div class="col-lg-5">
+                        <h2 class="title">Framework <span>Architecture</span>
+                        </h2>
+                        <p style="line-height: 1.6" class=" lead mt-3 ">OstroJS is a web application framework with a
+                            syntax that is both expressive and beautiful. A web framework gives your application
+                            structure and a starting point, allowing you to concentrate on building something wonderful
+                            while we sweat the specifics. OstroJS is full featured MVC framework for NodeJS.</p>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="row card-items">
+                            <div class="col-lg-6 col-sm-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <i class="bi bi-file-code"></i>
+                                        <h5 class="card-title">Development</h5>
+                                        <p class="lead">Easy and fast development.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-sm-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <i class="bi bi-laptop"></i>
+                                        <h5 class="card-title">Flexiblity</h5>
+                                        <p class="lead">Full controller over framework.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-sm-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <i class="bi bi-speedometer"></i>
+                                        <h5 class="card-title">Performance</h5>
+                                        <p class="lead">Cluster and caching. </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-sm-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <i class="bi bi-cloud-check"></i>
+                                        <h5 class="card-title">Deployment</h5>
+                                        <p class="lead">Easy to deploy on Any Server.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- === Serverless Compatibility Announcement === -->
+        <section id="serverless-support" class="bg-white py-5">
+            <div class="container">
+                <h2 class="title text-center">🚀 Now Compatible with Serverless Platforms</h2>
+                <p class="lead text-center mb-4">
+                    OstroJS now supports deployment on modern serverless platforms like <strong>AWS Lambda</strong>,
+                    <strong>Google Cloud Functions</strong>, and <strong>Azure Functions</strong> — without changing
+                    your app logic.
+                </p>
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <h5>Zero Config Bootstrap</h5>
+                        <p class="lead small">Use <code>assistant serverless:bootstrap</code> to generate handlers
+                            instantly.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Environment-Specific Configuration</h5>
+                        <p class="lead small">Auto-adapts request/response handling to platform-specific formats.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Cloud Ready</h5>
+                        <p class="lead small">Runs in production or local emulation with support for strategies like
+                            <code>fork</code>, <code>thread</code>, and <code>vm</code>.</p>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <a href="/docs/2.x/serverless" class="btn btn-outline-primary">
+                        Read Serverless Docs →
+                    </a>
+                </div>
+            </div>
+        </section>
+        <!-- === End Serverless Compatibility === -->
+
+    </div>
+    <div class="container mt-5">
+        <div class="row">
+            <br />
+            <div class="col border-top  text-center">
+                <h3 class="title  mt-5">A Framework for <span>Progressive</span>
+                </h3>
+                <p style="line-height: 1.5" class=" lead mt-3 ">OstroJS is a "progressive" framework, as we like to call
+                    it. That is to say, OstroJS improves along with you. If you're new to web development, Ostro's
+                    extensive library of tutorials and instructions can help you get started without feeling stressed.
+                </p>
+            </div>
+        </div>
+
+        <div class="row mt-5 text-center">
+            <!--     <div class="col">
+                <div class="counter">
+                    <i class="fa fa-code fa-2x"></i>
+                    <h4 class="timer count-title count-number"> 11K+ stars </h4>
+                    <p class="count-text ">on Github</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="counter">
+                    <i class="fa fa-coffee fa-2x"></i>
+                    <h4 class="timer count-title count-number">4K+ members</h4>
+                    <p class="count-text ">on Discord</p>
+                </div>
+            </div> -->
+            <div class="col">
+                <div class="counter">
+                    <i class="fa fa-lightbulb-o fa-2x"></i>
+                    <h4 class="timer count-title count-number">20+ packages</h4>
+                    <p class="count-text">from OstroJS</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="counter">
+                    <i class="fa fa-bug fa-2x"></i>
+                    <h4 class="timer count-title count-number">TypeScript &amp; JS</h4>
+                    <p class="count-text ">First-Class Support</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container my-5">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">What's New in OstroJS 2.x</h2>
+            <p class="text-muted">Modern tooling built for TypeScript and JavaScript developers</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100 border-0 shadow-sm p-3">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">TypeScript-First</h5>
+                        <p class="card-text text-muted small">Full strict TypeScript support with typed <code>@ostro/contracts</code> (<code><span class="token class-name">HttpContext</span></code>, <code><span class="token class-name">RouteRegistrar</span></code>) and <code>npx ts-node app.ts</code>.</p>
+                        <a href="/docs/2.x/installation" class="small text-decoration-none mt-auto pt-2">Get started &rarr;</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100 border-0 shadow-sm p-3">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">Vite Bundling</h5>
+                        <p class="card-text text-muted small">Integrated <code>@ostro/vite</code> with instant HMR (<code>npm run dev</code>), production builds (<code>npm run prod</code>), and <code>helpers.vite()</code>.</p>
+                        <a href="/docs/2.x/vite" class="small text-decoration-none mt-auto pt-2">Learn Vite &rarr;</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100 border-0 shadow-sm p-3">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">Ostro Builder</h5>
+                        <p class="card-text text-muted small">Zero-config <code>@ostro/builder</code> compiles TypeScript and copies views/assets into <code>.dist/</code> via <code>npm run build</code>.</p>
+                        <a href="/docs/2.x/deployment" class="small text-decoration-none mt-auto pt-2">Build &amp; Deploy &rarr;</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="card h-100 border-0 shadow-sm p-3">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">Serverless</h5>
+                        <p class="card-text text-muted small">Run your OstroJS 2.x application on AWS Lambda or serverless runtimes with <code>@ostro/serverless</code>.</p>
+                        <a href="/docs/2.x/serverless" class="small text-decoration-none mt-auto pt-2">Explore Serverless &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="copy-right">
+        <p>
+            &copy; 2021-2022 All right Reversed.
+            <a target="_blank" href="https://www.npmjs.com/org/ostro" style="margin-left: 50px;"> <svg width="50"
+                    height="50" viewBox="0 0 780 250">
+                    <title>NPM</title>
+                    <path fill="#fff"
+                        d="M240,250h100v-50h100V0H240V250z M340,50h50v100h-50V50z M480,0v200h100V50h50v150h50V50h50v150h50V0H480z M0,200h100V50h50v150h50V0H0V200z">
+                    </path>
+                </svg></a>
+            <a target="_blank" href="https://github.com/ostrojs"><svg width="50" height="50" aria-hidden="true"
+                    viewBox="0 -2 16 22" version="1.1" width="32" data-view-component="true"
+                    class="octicon octicon-mark-github">
+                    <title>GitHub</title>
+                    <path fill-rule="evenodd"
+                        d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z">
+                    </path>
+                </svg></a>
+            <a target="_blank" href="https://discord.gg/3gfw8977"><svg width="50" height="50" viewBox="10 0 8 35"
+                    class="logo-3oeRIY">
+                    <title>Discord</title>
+                    <g fill="currentColor">
+                        <path
+                            d="M26.0015 6.9529C24.0021 6.03845 21.8787 5.37198 19.6623 5C19.3833 5.48048 19.0733 6.13144 18.8563 6.64292C16.4989 6.30193 14.1585 6.30193 11.8336 6.64292C11.6166 6.13144 11.2911 5.48048 11.0276 5C8.79575 5.37198 6.67235 6.03845 4.6869 6.9529C0.672601 12.8736 -0.41235 18.6548 0.130124 24.3585C2.79599 26.2959 5.36889 27.4739 7.89682 28.2489C8.51679 27.4119 9.07477 26.5129 9.55525 25.5675C8.64079 25.2265 7.77283 24.808 6.93587 24.312C7.15286 24.1571 7.36986 23.9866 7.57135 23.8161C12.6241 26.1255 18.0969 26.1255 23.0876 23.8161C23.3046 23.9866 23.5061 24.1571 23.7231 24.312C22.8861 24.808 22.0182 25.2265 21.1037 25.5675C21.5842 26.5129 22.1422 27.4119 22.7621 28.2489C25.2885 27.4739 27.8769 26.2959 30.5288 24.3585C31.1952 17.7559 29.4733 12.0212 26.0015 6.9529ZM10.2527 20.8402C8.73376 20.8402 7.49382 19.4608 7.49382 17.7714C7.49382 16.082 8.70276 14.7025 10.2527 14.7025C11.7871 14.7025 13.0425 16.082 13.0115 17.7714C13.0115 19.4608 11.7871 20.8402 10.2527 20.8402ZM20.4373 20.8402C18.9183 20.8402 17.6768 19.4608 17.6768 17.7714C17.6768 16.082 18.8873 14.7025 20.4373 14.7025C21.9717 14.7025 23.2271 16.082 23.1961 17.7714C23.1961 19.4608 21.9872 20.8402 20.4373 20.8402Z">
+                        </path>
+                    </g>
+                </svg></a>
+            <a target="_blank" href="https://ostrojs.slack.com/archives/D02NCR7C05V">
+                <svg width="50" height="50" class="c-slacklogo--white" viewBox="20 -10 10 90"
+                    xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+                    <title>Slack</title>
+                    <g fill="none">
+                        <path
+                            d="m21.902.148c-3.299 0-5.973 2.68-5.973 5.985a5.979 5.979 0 0 0 5.973 5.985h5.974v-5.985a5.98 5.98 0 0 0 -5.974-5.985m0 15.96h-15.929c-3.299 0-5.973 2.68-5.973 5.986 0 3.305 2.674 5.985 5.973 5.985h15.93c3.298 0 5.973-2.68 5.973-5.985 0-3.306-2.675-5.986-5.974-5.986"
+                            fill="#097eff"></path>
+                        <path
+                            d="m59.734 22.094c0-3.306-2.675-5.986-5.974-5.986s-5.973 2.68-5.973 5.986v5.985h5.973a5.98 5.98 0 0 0 5.974-5.985m-15.929 0v-15.961a5.98 5.98 0 0 0 -5.974-5.985c-3.299 0-5.973 2.68-5.973 5.985v15.96c0 3.307 2.674 5.987 5.973 5.987a5.98 5.98 0 0 0 5.974-5.985"
+                            fill="#097eff"></path>
+                        <path
+                            d="m37.831 60a5.98 5.98 0 0 0 5.974-5.985 5.98 5.98 0 0 0 -5.974-5.985h-5.973v5.985c0 3.305 2.674 5.985 5.973 5.985m0-15.96h15.93c3.298 0 5.973-2.68 5.973-5.986a5.98 5.98 0 0 0 -5.974-5.985h-15.929c-3.299 0-5.973 2.68-5.973 5.985a5.979 5.979 0 0 0 5.973 5.985"
+                            fill="#ecb12f"></path>
+                        <path
+                            d="m0 38.054a5.979 5.979 0 0 0 5.973 5.985 5.98 5.98 0 0 0 5.974-5.985v-5.985h-5.974c-3.299 0-5.973 2.68-5.973 5.985m15.929 0v15.96c0 3.306 2.674 5.986 5.973 5.986a5.98 5.98 0 0 0 5.974-5.985v-15.961a5.979 5.979 0 0 0 -5.974-5.985c-3.299 0-5.973 2.68-5.973 5.985"
+                            fill="#ecb12f"></path>
+                    </g>
+                </svg>
+            </a>
+        </p>
+    </div>
+</body>
+<script type="text/javascript">
+    let getDOM = (id) => {
+        return document.getElementById(id)
+    }
+    window.onload = function () {
+        const tabs = document.querySelectorAll(".nav-tabs>li>button"),
+            panes = document.querySelectorAll(".tab-content>div")
+
+        for (let i = 0; i < tabs.length; i++)
+            tabs[i].addEventListener("click", function () {
+                for (let i1 = 0; i1 < tabs.length; i1++) tabs[i1].classList.remove("active");
+
+                for (let i2 = 0; i2 < panes.length; i2++) panes[i2].classList.remove("show", "active");
+                const tab = this.classList, pane = getDOM(this.getAttribute("aria-controls")).classList
+
+                tab.add("active")
+                pane.add("show", "active")
+            })
+
+        function setHomeLang(lang) {
+            try { localStorage.setItem('ostro_doc_lang', lang); } catch {}
+            document.querySelectorAll('[data-home-lang]').forEach(el => {
+                el.style.display = el.getAttribute('data-home-lang') === lang ? '' : 'none';
+            });
+            document.querySelectorAll('.home-lang-btn').forEach(btn => {
+                const active = btn.getAttribute('data-lang') === lang;
+                btn.classList.toggle('active', active);
+            });
+        }
+
+        document.querySelectorAll('.home-lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => setHomeLang(btn.getAttribute('data-lang')));
+        });
+
+        let initialLang = 'ts';
+        try {
+            const saved = localStorage.getItem('ostro_doc_lang');
+            if (saved === 'js' || saved === 'ts') initialLang = saved;
+        } catch {}
+        setHomeLang(initialLang);
+    };
+</script>
+
+</html>

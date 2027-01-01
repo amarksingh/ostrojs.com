@@ -1,0 +1,3 @@
+Sitemap: https://ostrojs.com/site.xml
+User-agent: *
+Disallow:
