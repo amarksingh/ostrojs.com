@@ -3,3 +3,4 @@ dist
 .docs
 .vercel
 .serve.json
+.env*
